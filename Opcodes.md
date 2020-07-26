@@ -23,3 +23,14 @@ The opcodes are mapped to routines via "scriptOpcodeTable" in bank 2, giving the
 |     D       | D0| D1| D2| D3| D4| D5| D6| D7| D8| D9| DA| DB| DC| DD| DE| DF|
 |     E       | E0| E1| E2| E3| E4| E5| E6| E7| E8| E9| EA| EB| EC| ED| EE| EF|
 |     F       | F0|   |   | F3| F4|   | F6|   | F8| F9| FA| FB| FC| FD| FE| FF|
+
+
+## Opcode Details
+### Opcode: 88
+Description: Gives direct access to player position (tentative, unknown mechanism).
+Seen: Falling from castle wall, falling down waterfall, falling from cart, etc.
+Notes: Often paired with 89.
+
+### Opcode: 89
+Description: Relinquishes access to player position.
+Seen: After any of the above.
