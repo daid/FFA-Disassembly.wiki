@@ -28,9 +28,12 @@ The opcodes are mapped to routines via "scriptOpcodeTable" in bank 2, giving the
 ## Opcode Details
 ### Opcode: 88
 Description: Gives direct access to player position (tentative, unknown mechanism).
+
 Seen: Falling from castle wall, falling down waterfall, falling from cart, etc.
+
 Notes: Often paired with 89.
 
 ### Opcode: 89
 Description: Relinquishes access to player position.
+
 Seen: After any of the above.
