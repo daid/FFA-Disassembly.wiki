@@ -9,7 +9,6 @@ The opcodes are mapped to routines via "scriptOpcodeTable" in bank 2, giving the
 * 02
 * 03
 * 04
-* DF
 * 08
 * 09
 * 0A
@@ -17,7 +16,6 @@ The opcodes are mapped to routines via "scriptOpcodeTable" in bank 2, giving the
 * 0C
 * 10
 * 11
-* FA
 * 14
 * 15
 * 16
@@ -183,6 +181,7 @@ The opcodes are mapped to routines via "scriptOpcodeTable" in bank 2, giving the
 * F6
 * F8
 * F9
+* FA
 * FB
 * FC
 * FD
