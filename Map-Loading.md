@@ -45,20 +45,15 @@ For indoor environments, the game uses a template system where a generic room is
 
 Let's take the Old Mine as an example:
 
+<pre>
 16 01 01 01 14 03 04 04 04 05
-
 10          80          80 15 
-
 10          80          80 15 
-
 20          80          80 25 
-
 30          80          80 35 
-
 40          80          80 45
-
 40          80          80 45 
-
 50 51 51 51 52 53 54 54 54 55 
+</pre>
 
 This is of course an empty room
