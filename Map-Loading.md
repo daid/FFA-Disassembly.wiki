@@ -52,4 +52,37 @@ Let's take the Old Mine as an example:
 50 51 51 51 52 53 54 54 54 55 
 </pre>
 
-This is of course an empty room
+This is of course an empty room.
+
+There are (at least) two systems that can alter the template:
+1. Exit System: Each "exit" is either open, a door, or closed off. 
+2. Block Diff System: Any block that differs from the template is listed along with its location.
+
+### Exits
+Each room has four potential exits: East, West, North, South (the ordering is important here.) Each exit is designated as "open" (0x00), "door" (0x01), or "closed" (0x02). This data is held in the room tile section as the first (up to four) bytes. For example
+<pre>
+    $00, $00, $02, $02 ;; Open (East), Open (West), Closed (North), Closed (South)
+</pre>
+
+That is, this room is a corridor from East and West.
+
+
+There are other possible values relating to flags whose current function is unknown (NB: Set breakpoint to $2576 to investigate).
+
+### Block Diff
+Any blocks that are different from this template are encoded in the room tile data. Specifically, these are pairs of bytes:
+1. First byte: Block ID.
+2. Second byte: Location (BCD: that is, locations are expressed in decimal.)
+
+For example, this list may look like:
+<pre>
+       $17, $20, $44, $21, $44, $22, ..., $ff, $ff.
+</pre>
+
+These are taken in pairs, each being processed the same (except the "stop" pair $ff $ff). Using the first pair as an example:
+<pre>
+       $17: Use block 0x17
+       $20: Set to position 20 (row 2, column 0)
+</pre>
+
+# Data Layout
