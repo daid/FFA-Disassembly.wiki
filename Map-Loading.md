@@ -35,6 +35,7 @@ Let's take the first row for an example of compression:
 We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) with a single byte equal to the tile id plus 0x80 (i.e. the high bit is set), noting that the run must be along the same row. In this case, C3F9 is equal to 3, so we look for runs of three
 
 37 37 00 (37 37 37) (37 37 37) 37 - Divide by runs of three
+
 37 37 00        87   87        37 - Add 0x80 and replace.
 
 And that is the whole compression scheme.
