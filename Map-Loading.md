@@ -31,7 +31,7 @@ We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) wit
 
 <pre>
 37 37 00 (37 37 37) (37 37 37) 37 - Divide by runs of three
-37 37 00        87   87        37 - Add 0x80 and replace.
+37 37 00        B7   B7        37 - Add 0x80 and replace.
 </pre>
 
 Repeat for each row.
