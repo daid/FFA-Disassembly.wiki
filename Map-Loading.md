@@ -1,11 +1,11 @@
 # Introduction
-_Maps_, which represent the background data, are made of a rectangular array of _rooms_ (i.e. screens). Each _room_ is encoded not in tiles, but by 2x2 squares of tiles, called  a _metatile_ or _block_, each given a single byte id.
+_Maps_, which represent the background data, are made of a rectangular array of _rooms_ (i.e. screens). Each room is encoded not in tiles, but by 2x2 squares of tiles, called  a _block_ or _metatile_, each given a single byte id.
 
-During runtime, each _room_ is comprised of 80 _blocks_ (stored at $C350-$C39F) starting from the top-left of the screen and proceeding row by row from top to bottom. 
+During runtime, each room is comprised of 80 blocks (stored at $C350-$C39F) starting from the top-left of the screen and proceeding row by row from top to bottom. 
 
 These rooms are compressed in ROM and are stored in one of two formats:
-* Compressed: Used for outdoor environments, where only a basic compression is used for the tiles.
-* Compressed+Template: Used for indoor environments, where the rooms are based off of a template (that uses the same encoding as before) with additional tiles specified per room.
+* Compressed: Used for outdoor environments, where only a basic compression is used for the blocks.
+* Compressed+Template: Used for indoor environments, where the rooms are based off of a template (that uses the same encoding as before) with additional blocks specified per room.
 
 ## Compression
 The rooms use a very basic compression scheme. It makes sense to start with the run-time representation:
@@ -29,14 +29,14 @@ Let's take the first row for an example of compression:
    37 37 00 37 37 37 37 37 37 37
 </pre>
 
-We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) with a single byte equal to the tile id plus 0x80 (i.e. the high bit is set), noting that the run must be along the same row. In this case, C3F9 is equal to 3, so we look for runs of three
+We can replace runs of n (equal to wMapTileRLECount [C3F9] in memory) consecutive tiles with a single byte equal to the block id plus 0x80 (i.e. the high bit is set), noting that the run must be along the same row. In this case, C3F9 is equal to 3, so we look for runs of three
 
 <pre>
 37 37 00 (37 37 37) (37 37 37) 37 - Divide by runs of three
 37 37 00        B7   B7        37 - Add 0x80 and replace.
 </pre>
 
-Repeat for each row.
+Simply repeat this for every row and you're done.
 
 ## Templates
 For indoor environments, the game uses a template system where a generic room is stored and each room is specified by a list of additional tiles to substitute in and exits (along with some unknowns.) This template is stored using the same scheme above.
