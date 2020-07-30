@@ -25,7 +25,9 @@ This is the room east of the old mine.
 
 Let's take the first row for an example of compression:
 
+<pre>
    37 37 00 37 37 37 37 37 37 37
+</pre>
 
 We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) with a single byte equal to the tile id plus 0x80 (i.e. the high bit is set), noting that the run must be along the same row. In this case, C3F9 is equal to 3, so we look for runs of three
 
@@ -67,7 +69,7 @@ Each room has four potential exits: East, West, North, South (the ordering is im
 That is, this room is a corridor from East and West.
 
 
-There are other possible values relating to flags whose current function is unknown (NB: Set breakpoint to $2576 to investigate).
+(_There are other possible values relating to flags whose current function is unknown. Set breakpoint to $2576 to investigate_).
 
 ### Block Diff
 Any blocks that are different from this template are encoded in the room tile data. Specifically, these are pairs of bytes:
