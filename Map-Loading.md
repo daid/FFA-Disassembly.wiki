@@ -10,21 +10,16 @@ These rooms are compressed in ROM and are stored in one of two formats:
 ## Compression
 The rooms use a very basic compression scheme. It makes sense to start with the run-time representation:
 
+<pre>
 37 37 00 37 37 37 37 37 37 37
-
 37 37 00 7F 7F 37 00 00 00 37
-
 00 00 00 37 7F 37 00 00 00 37
-
 37 37 37 37 7F 7F 00 00 00 37
-
 37 7F 7F 7F 37 37 37 7F 37 37
-
 37 7F 7F 00 00 37 7F 7F 37 37
-
 40 7F 7F 00 00 7F 7F 37 37 37
-
 41 31 40 00 00 37 37 37 37 37
+</pre>
 
 This is the room east of the old mine.
 
@@ -34,9 +29,10 @@ Let's take the first row for an example of compression:
 
 We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) with a single byte equal to the tile id plus 0x80 (i.e. the high bit is set), noting that the run must be along the same row. In this case, C3F9 is equal to 3, so we look for runs of three
 
+<pre>
 37 37 00 (37 37 37) (37 37 37) 37 - Divide by runs of three
-
 37 37 00        87   87        37 - Add 0x80 and replace.
+</pre>
 
 Repeat for each row.
 
