@@ -21,7 +21,7 @@ The rooms use a very basic compression scheme. It makes sense to start with the 
 41 31 40 00 00 37 37 37 37 37
 </pre>
 
-This is the room east of the old mine.
+This is the room East of the Old Mine.
 
 Let's take the first row for an example of compression:
 
