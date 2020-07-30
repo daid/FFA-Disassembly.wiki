@@ -38,7 +38,7 @@ We can replace runs of length n (equal to wMapTileRLECount [C3F9] in memory) wit
 
 37 37 00        87   87        37 - Add 0x80 and replace.
 
-And that is the whole compression scheme.
+Repeat for each row.
 
 ## Templates
 For indoor environments, the game uses a template system where a generic room is stored and each room is specified by a list of additional tiles to substitute in and exits (along with some unknowns.) This template is stored using the same scheme above.
